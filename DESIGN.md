@@ -62,7 +62,7 @@ description: >
   Excludes drafts, refunds, and test accounts.
 trust: verified            # draft | verified | deprecated
 owner: finance-team
-verified_by: alice@corp
+verified_by: alice@example.com
 verified_at: 2026-05-02
 aliases: ["revenue", "confirmed sales", "营收"]
 params:
