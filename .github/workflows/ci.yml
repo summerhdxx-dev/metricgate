@@ -16,7 +16,6 @@ jobs:
       - uses: astral-sh/setup-uv@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - run: uv venv
       - run: uv pip install -e ".[mcp]" --group dev
       - run: uv run python -m pytest -q
       - run: uv run python -m mypy src/metricgate
