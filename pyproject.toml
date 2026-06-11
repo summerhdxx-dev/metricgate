@@ -28,7 +28,7 @@ demo = ["duckdb>=0.10"]
 metricgate = "metricgate.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/REPLACE_ME/metricgate"
+Homepage = "https://github.com/summerhdxx-dev/metricgate"
 
 [build-system]
 requires = ["hatchling"]

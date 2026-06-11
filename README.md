@@ -3,7 +3,7 @@
 > Metric guardrails for LLM data agents. Your AI analyst answers **only** through
 > governed metric definitions — and refuses loudly when it can't.
 
-[![PyPI](https://img.shields.io/pypi/v/metricgate)]() [![CI](https://img.shields.io/github/actions/workflow/status/USER/metricgate/ci.yml)]() [![License: MIT](https://img.shields.io/badge/license-MIT-blue)]()
+[![PyPI](https://img.shields.io/pypi/v/metricgate)](https://pypi.org/project/metricgate/) [![CI](https://img.shields.io/github/actions/workflow/status/summerhdxx-dev/metricgate/ci.yml)](https://github.com/summerhdxx-dev/metricgate/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 ---
 
