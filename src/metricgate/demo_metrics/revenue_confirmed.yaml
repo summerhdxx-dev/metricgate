@@ -1,0 +1,37 @@
+name: revenue_confirmed
+title: Confirmed revenue
+description: >
+  Sum of order amounts where the order is confirmed. Excludes drafts and
+  refunds. This is the number finance reports; "revenue" with no qualifier
+  means this metric.
+trust: verified
+owner: finance-team
+verified_by: alice@example.com
+verified_at: "2026-05-02"
+aliases: ["confirmed sales", "sales"]
+params:
+  - name: date_range
+    type: daterange
+    required: true
+  - name: region
+    type: enum
+    values: ["EMEA", "APAC", "AMER"]
+scope_dimension: region
+resolver:
+  kind: sql
+  template: |
+    SELECT ROUND(SUM(amount), 2) AS value
+    FROM orders
+    WHERE status = 'confirmed'
+      AND order_date BETWEEN :date_range_start AND :date_range_end
+      AND (:region IS NULL OR region = :region)
+golden:
+  - question: "What was confirmed revenue in Q1 2026?"
+    params: { date_range: ["2026-01-01", "2026-03-31"] }
+    expect: { value: 130395.00, tolerance: 0.001 }
+  - question: "Confirmed revenue in March 2026?"
+    params: { date_range: ["2026-03-01", "2026-03-31"] }
+    expect: { value: 43033.00, tolerance: 0.001 }
+  - question: "EMEA confirmed revenue, Q1 2026?"
+    params: { date_range: ["2026-01-01", "2026-03-31"], region: "EMEA" }
+    expect: { value: 43634.50, tolerance: 0.001 }

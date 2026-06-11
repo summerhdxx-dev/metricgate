@@ -1,0 +1,28 @@
+name: avg_order_value
+title: Average order value (AOV)
+description: >
+  Mean amount of confirmed orders. DRAFT — the business has not yet agreed
+  whether refunded orders should count toward the denominator.
+trust: draft
+owner: growth-team
+aliases: ["aov"]
+params:
+  - name: date_range
+    type: daterange
+    required: true
+  - name: region
+    type: enum
+    values: ["EMEA", "APAC", "AMER"]
+scope_dimension: region
+resolver:
+  kind: sql
+  template: |
+    SELECT ROUND(AVG(amount), 2) AS value
+    FROM orders
+    WHERE status = 'confirmed'
+      AND order_date BETWEEN :date_range_start AND :date_range_end
+      AND (:region IS NULL OR region = :region)
+golden:
+  - question: "Average order value in Q1 2026?"
+    params: { date_range: ["2026-01-01", "2026-03-31"] }
+    expect: { value: 214.47, tolerance: 0.001 }

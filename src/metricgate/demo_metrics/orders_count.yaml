@@ -1,0 +1,31 @@
+name: orders_count
+title: Confirmed order count
+description: Number of confirmed orders. Drafts and refunds excluded.
+trust: verified
+owner: ops-team
+verified_by: bob@example.com
+verified_at: "2026-04-18"
+aliases: ["order volume", "number of orders"]
+params:
+  - name: date_range
+    type: daterange
+    required: true
+  - name: region
+    type: enum
+    values: ["EMEA", "APAC", "AMER"]
+scope_dimension: region
+resolver:
+  kind: sql
+  template: |
+    SELECT COUNT(*) AS value
+    FROM orders
+    WHERE status = 'confirmed'
+      AND order_date BETWEEN :date_range_start AND :date_range_end
+      AND (:region IS NULL OR region = :region)
+golden:
+  - question: "How many confirmed orders in Q1 2026?"
+    params: { date_range: ["2026-01-01", "2026-03-31"] }
+    expect: { value: 608, abs_tolerance: 0 }
+  - question: "APAC confirmed orders in February 2026?"
+    params: { date_range: ["2026-02-01", "2026-02-28"], region: "APAC" }
+    expect: { value: 67, abs_tolerance: 0 }

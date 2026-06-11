@@ -1,0 +1,20 @@
+name: revenue_legacy
+title: Revenue (legacy definition)
+description: >
+  Old revenue definition that included refunded orders. Retired 2026-04 after
+  finance standardised on confirmed-only. Kept so old questions refuse with a
+  pointer instead of silently disappearing.
+trust: deprecated
+owner: finance-team
+successor: revenue_confirmed
+params:
+  - name: date_range
+    type: daterange
+    required: true
+resolver:
+  kind: sql
+  template: |
+    SELECT ROUND(SUM(amount), 2) AS value
+    FROM orders
+    WHERE status IN ('confirmed', 'refunded')
+      AND order_date BETWEEN :date_range_start AND :date_range_end
